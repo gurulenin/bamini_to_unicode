@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bamini → Unicode Tamil Converter</title>
+  <meta name="description" content="Convert Bamini-encoded Tamil text to Unicode Tamil, while preserving English words. A free, privacy-friendly, browser-based tool." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background particles -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">அ</span>
+        <div class="logo-text">
+          <span class="logo-title">BaminiConvert</span>
+          <span class="logo-sub" data-i18n="logo_sub">Bamini → Unicode Tamil</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="#how-it-works" class="nav-link" data-i18n="nav_how">How it works</a>
+        <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+        <a href="https://github.com/KaniyamFoundation/ProjectIdeas/issues/235" target="_blank" rel="noopener" class="nav-link nav-link--external">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+
+        <!-- Language toggle -->
+        <button class="btn-lang-toggle" id="btn-lang-toggle" title="Switch language / மொழி மாற்று" aria-label="Switch language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="lang-toggle-label">தமிழ்</span>
+        </button>
+
+        <!-- Theme toggle -->
+        <button class="btn-theme-toggle" id="btn-theme-toggle" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span id="theme-toggle-label" data-i18n="theme_light">Light</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span data-i18n="hero_badge">Open Source · Browser-Based · Privacy Friendly</span>
+        </div>
+        <h1 class="hero-title">
+          <span data-i18n="hero_title_1">Convert </span><span class="gradient-text">Bamini</span> <span data-i18n="hero_title_2">to</span><br/>
+          <span data-i18n="hero_title_3">Unicode </span><span class="gradient-text">Tamil</span><span data-i18n="hero_title_4"></span>
+        </h1>
+        <p class="hero-desc" data-i18n="hero_desc">
+          Paste your Bamini-encoded Tamil text and instantly get proper Unicode Tamil —
+          English words are automatically detected and preserved as-is.
+        </p>
+      </div>
+    </section>
+
+    <!-- Converter Section -->
+    <section class="converter-section" id="converter">
+      <div class="converter-container">
+
+        <!-- Stats bar -->
+        <div class="stats-bar" id="stats-bar">
+          <div class="stat-item">
+            <span class="stat-value" id="stat-input-chars">0</span>
+            <span class="stat-label" data-i18n="stat_input_chars">Input chars</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-words">0</span>
+            <span class="stat-label" data-i18n="stat_words">Words</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-english">0</span>
+            <span class="stat-label" data-i18n="stat_english">English kept</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-tamil">0</span>
+            <span class="stat-label" data-i18n="stat_tamil">Tamil converted</span>
+          </div>
+        </div>
+
+        <!-- Main converter grid -->
+        <div class="converter-grid">
+          <!-- Input panel -->
+          <div class="panel panel--input">
+            <div class="panel-header">
+              <div class="panel-label">
+                <span class="panel-icon">⌨️</span>
+                <span data-i18n="panel_input_label">Bamini Input</span>
+              </div>
+              <div class="panel-actions">
+                <button class="btn-icon" id="btn-sample" title="Load sample text">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                  <span data-i18n="btn_sample">Sample</span>
+                </button>
+                <button class="btn-icon" id="btn-clear-input" title="Clear input">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                  <span data-i18n="btn_clear">Clear</span>
+                </button>
+                <button class="btn-icon" id="btn-paste" title="Paste from clipboard">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                  <span data-i18n="btn_paste">Paste</span>
+                </button>
+              </div>
+            </div>
+            <textarea
+              id="input-text"
+              class="text-area"
+              spellcheck="false"
+              autocomplete="off"
+            ></textarea>
+            <div class="panel-footer">
+              <span class="char-count" id="input-char-count">0 <span data-i18n="characters">characters</span></span>
+              <label class="option-toggle" title="Live conversion as you type">
+                <input type="checkbox" id="live-mode" checked />
+                <span class="toggle-track">
+                  <span class="toggle-thumb"></span>
+                </span>
+                <span data-i18n="live_mode">Live mode</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Center controls -->
+          <div class="center-controls">
+            <button class="btn-convert" id="btn-convert">
+              <span class="btn-convert-icon">→</span>
+              <span class="btn-convert-label" data-i18n="btn_convert">Convert</span>
+            </button>
+            <div class="convert-hint"><span data-i18n="or_press">or press</span><br/><kbd>Ctrl</kbd>+<kbd>↵</kbd></div>
+          </div>
+
+          <!-- Output panel -->
+          <div class="panel panel--output">
+            <div class="panel-header">
+              <div class="panel-label">
+                <span class="panel-icon">🔤</span>
+                <span data-i18n="panel_output_label">Unicode Tamil Output</span>
+              </div>
+              <div class="panel-actions">
+                <button class="btn-icon" id="btn-copy" title="Copy to clipboard">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span data-i18n="btn_copy">Copy</span>
+                </button>
+                <button class="btn-icon" id="btn-download" title="Download as .txt">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-i18n="btn_download">Download</span>
+                </button>
+                <button class="btn-icon" id="btn-clear-output" title="Clear output">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                  <span data-i18n="btn_clear">Clear</span>
+                </button>
+              </div>
+            </div>
+            <div
+              id="output-text"
+              class="text-area text-area--output"
+              aria-label="Converted Unicode Tamil output"
+              role="region"
+            >
+              <div class="output-placeholder">
+                <div class="placeholder-icon">அ</div>
+                <p data-i18n="output_placeholder">Converted Unicode Tamil will appear here</p>
+                <p class="placeholder-sub" data-i18n="output_placeholder_sub">Type or paste Bamini text on the left</p>
+              </div>
+            </div>
+            <div class="panel-footer">
+              <span class="char-count" id="output-char-count">0 <span data-i18n="characters">characters</span></span>
+              <span class="copy-status" id="copy-status"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Options row -->
+        <div class="options-row">
+          <div class="option-group">
+            <span class="option-label" data-i18n="eng_detection_label">English detection:</span>
+            <label class="radio-option">
+              <input type="radio" name="eng-mode" value="smart" checked />
+              <span class="radio-custom"></span>
+              <span data-i18n="eng_smart">Smart (recommended)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="eng-mode" value="dictionary" />
+              <span class="radio-custom"></span>
+              <span data-i18n="eng_dictionary">Dictionary words only</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="eng-mode" value="none" />
+              <span class="radio-custom"></span>
+              <span data-i18n="eng_none">No detection</span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="info-section" id="how-it-works">
+      <div class="info-container">
+        <h2 class="section-title" data-i18n="how_title">How it works</h2>
+        <div class="cards-grid">
+          <div class="info-card">
+            <div class="info-card-icon">🔍</div>
+            <h3 data-i18n="card1_title">Word-by-word analysis</h3>
+            <p data-i18n="card1_desc">Each word in the input is analysed individually to determine whether it is Bamini-encoded Tamil or a genuine English word.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon">🌐</div>
+            <h3 data-i18n="card2_title">Smart English detection</h3>
+            <p data-i18n="card2_desc">The "Smart" mode checks if a word contains Bamini-specific character patterns. Words that look like real English (e.g., <em>Diploma</em>, <em>Surgery</em>) are left untouched.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon">⚡</div>
+            <h3 data-i18n="card3_title">Instant conversion</h3>
+            <p data-i18n="card3_desc">The entire Bamini → Unicode mapping runs inside your browser using JavaScript — no server, no upload, complete privacy.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon">📋</div>
+            <h3 data-i18n="card4_title">Mixed-script support</h3>
+            <p data-i18n="card4_desc">Handles real-world documents that freely mix Bamini Tamil with English terms, numerals, and punctuation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="info-section info-section--alt" id="about">
+      <div class="info-container">
+        <h2 class="section-title" data-i18n="about_title">About Bamini</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p data-i18n="about_p1">
+              <strong>Bamini</strong> is one of the oldest and most widely used legacy Tamil font encoding systems.
+              Before Unicode became universal, Bamini (and similar encodings like TSCII, TAM, TAB) were used to
+              type Tamil by mapping Tamil syllables onto ASCII characters.
+            </p>
+            <p data-i18n="about_p2">
+              The problem is that these ASCII representations look like English letters, so when a document
+              truly mixes Bamini Tamil with English words (e.g., medical or legal documents), a naïve
+              conversion will corrupt the English words into junk Tamil characters.
+            </p>
+            <p data-i18n="about_p3">
+              This tool solves that by detecting which words should be converted and which should be kept as English.
+            </p>
+          </div>
+          <div class="about-example">
+            <div class="example-box">
+              <div class="example-label" data-i18n="example_input_label">Bamini input (mixed)</div>
+              <div class="example-content example-content--bamini">nfhOk;gpYs;s MAu; Ntj kUj;Jtf; fy;Y}upapNy fw;W Diploma in Medicine gl;lk;</div>
+            </div>
+            <div class="example-arrow">↓</div>
+            <div class="example-box">
+              <div class="example-label" data-i18n="example_output_label">Unicode output (correct)</div>
+              <div class="example-content example-content--unicode">கொழும்பிலுள்ள ஆயுர் வேத மருத்துவக் கல்லூரியிலே கற்று Diploma in Medicine பட்டம்</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>
+        <a href="https://nutpagam.com" target="_blank" rel="noopener">nutpagam.com</a>
+        &nbsp;|&nbsp;
+        <a href="https://kaniyam.com" target="_blank" rel="noopener">kaniyam.com</a>
+      </p>
+      <p class="footer-sub"><span data-i18n="footer_based">Based on</span> <a href="https://github.com/Ezhil-Language-Foundation/open-tamil" target="_blank" rel="noopener">open-tamil</a> · <span data-i18n="footer_runs">Runs entirely in your browser.</span></p>
+    </div>
+  </footer>
+
+  <script src="bamini.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
